@@ -3,36 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Escape the Darkness</title>
+    <title>Escape the Darkness - Chapter 2</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- UI Layer -->
     <div id="ui" class="hidden">
         <div id="objective">Objective: <span class="highlight">Find the Key</span></div>
+        <div id="interaction-prompt" class="hidden">Press E to Interact</div>
+        <div id="level-display">Level: <span id="level-num">1</span></div>
     </div>
+
+    <!-- Screen Effects Layer -->
+    <div id="screen-effects"></div>
 
     <canvas id="gameCanvas"></canvas>
 
     <!-- Start Screen -->
     <div id="start-screen" class="screen">
         <h1>Escape the Darkness</h1>
-        <p>You are trapped in a haunted house. Find the golden key and escape through the exit door.</p>
-        <p>Use WASD or Arrow Keys to move.<br>Avoid the creature in the dark.</p>
-        <button id="start-btn">Play Now</button>
+        <p>You are trapped in a shifting haunted house. Find the golden key and escape through the exit door.</p>
+        <p>Use <strong>WASD</strong> or <strong>Arrow Keys</strong> to move.<br>Hold <strong>Shift</strong> to run (makes noise!).<br>Press <strong>E</strong> to Hide or Read Notes.</p>
+        <p class="warning">Warning: Avoid the creature. Hide if you hear it approach.</p>
+        <button id="start-btn">Enter the Darkness</button>
+    </div>
+
+    <!-- Pause Menu -->
+    <div id="pause-screen" class="screen hidden">
+        <h1>PAUSED</h1>
+        <button id="resume-btn">Resume</button>
+    </div>
+
+    <!-- Note Screen -->
+    <div id="note-screen" class="screen hidden">
+        <div class="note-container">
+            <p id="note-text"></p>
+            <button id="close-note-btn">Close Note (E)</button>
+        </div>
     </div>
 
     <!-- Game Over Screen -->
     <div id="game-over-screen" class="screen hidden">
         <h1>YOU DIED</h1>
-        <p>It caught you...</p>
+        <p>It found you in the dark...</p>
         <button id="restart-btn">Try Again</button>
     </div>
 
     <!-- Win Screen -->
     <div id="win-screen" class="screen hidden">
-        <h1 style="color: #00ff00; text-shadow: 2px 2px 10px #00ff00;">ESCAPED</h1>
-        <p>You made it out alive.</p>
-        <button id="play-again-btn" style="color: #00ff00; border-color: #00ff00;">Play Again</button>
+        <h1 style="color: #00ff00; text-shadow: 2px 2px 10px #00ff00;">ESCAPED... FOR NOW</h1>
+        <p>You made it out alive, but the nightmare continues.</p>
+        <button id="next-level-btn" style="color: #00ff00; border-color: #00ff00;">Descend Deeper</button>
     </div>
 
     <!-- Jumpscare Screen -->
