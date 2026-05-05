@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escape the Darkness</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="ui" class="hidden">
+        <div id="objective">Objective: <span class="highlight">Find the Key</span></div>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen">
+        <h1>Escape the Darkness</h1>
+        <p>You are trapped in a haunted house. Find the golden key and escape through the exit door.</p>
+        <p>Use WASD or Arrow Keys to move.<br>Avoid the creature in the dark.</p>
+        <button id="start-btn">Play Now</button>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="game-over-screen" class="screen hidden">
+        <h1>YOU DIED</h1>
+        <p>It caught you...</p>
+        <button id="restart-btn">Try Again</button>
+    </div>
+
+    <!-- Win Screen -->
+    <div id="win-screen" class="screen hidden">
+        <h1 style="color: #00ff00; text-shadow: 2px 2px 10px #00ff00;">ESCAPED</h1>
+        <p>You made it out alive.</p>
+        <button id="play-again-btn" style="color: #00ff00; border-color: #00ff00;">Play Again</button>
+    </div>
+
+    <!-- Jumpscare Screen -->
+    <div id="jumpscare-screen" class="screen hidden">
+        <div class="scary-face">👹</div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
